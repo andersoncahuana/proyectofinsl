@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15" style="-fx-padding: 20;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.proyectoVentas.controller.VentaController">
+
+    <Label text="Nueva Venta" styleClass="main-title-label" />
+
+    <HBox spacing="20">
+        <!-- Panel Izquierdo: Selección -->
+        <VBox spacing="15" prefWidth="350">
+            
+            <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: black; -fx-border-width: 1;">
+                <Label text="1. Seleccionar Cliente" style="-fx-font-weight: bold;" />
+                <ComboBox fx:id="cbCliente" promptText="Buscar cliente..." prefWidth="320" styleClass="combo-box" />
+            </VBox>
+
+            <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: black; -fx-border-width: 1;">
+                <Label text="2. Agregar Prenda" style="-fx-font-weight: bold;" />
+                
+                <VBox spacing="5">
+                    <Label text="Prenda:" />
+                    <ComboBox fx:id="cbProducto" promptText="Seleccione prenda..." prefWidth="320" styleClass="combo-box" />
+                </VBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Cantidad:" />
+                    <TextField fx:id="txtCantidad" promptText="0" prefWidth="70" />
+                    <Button text="Agregar al Carrito" id="btnAgregar" onAction="#agregarAlCarrito" style="-fx-margin-left: 10;" />
+                </HBox>
+            </VBox>
+
+        </VBox>
+
+        <!-- Panel Derecho: Carrito -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: black; -fx-border-width: 1;">
+            <Label text="Carrito de Compras" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+            
+            <TableView fx:id="tblCarrito" VBox.vgrow="ALWAYS" styleClass="table-view">
+                <columns>
+                    <TableColumn fx:id="colPrenda" text="Prenda" prefWidth="250" />
+                    <TableColumn fx:id="colPrecio" text="Precio Unit. (S/)" prefWidth="120" />
+                    <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="80" />
+                    <TableColumn fx:id="colSubtotal" text="Subtotal (S/)" prefWidth="120" />
+                </columns>
+            </TableView>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Quitar Seleccionado" styleClass="button-delete" onAction="#quitarDelCarrito" />
+            </HBox>
+
+            <HBox alignment="CENTER_RIGHT" spacing="20" style="-fx-margin-top: 10; -fx-border-color: #e2e8f0 transparent transparent transparent; -fx-border-width: 1 0 0 0; -fx-padding: 15 0 0 0;">
+                <Label text="TOTAL:" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+                <Label fx:id="lblTotal" text="S/ 0.00" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+                <Button text="PROCESAR VENTA" id="btnProcesar" onAction="#procesarVenta" style="-fx-font-size: 16px; -fx-padding: 10 20 10 20;" />
+            </HBox>
+
+        </VBox>
+    </HBox>
+
+</VBox>

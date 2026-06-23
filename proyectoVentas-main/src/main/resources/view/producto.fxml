@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15" style="-fx-padding: 20;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.proyectoVentas.controller.ProductoController">
+
+    <Label text="Catálogo de Productos" styleClass="main-title-label" />
+
+    <HBox spacing="20">
+        <!-- Formulario -->
+        <VBox spacing="10" prefWidth="300" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: black; -fx-border-width: 1;">
+            <Label text="Datos de la Prenda" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+            
+            <VBox spacing="5">
+                <Label text="Nombre del Producto:" />
+                <TextField fx:id="txtNombre" promptText="Ej: Casaca de Cuero" />
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Descripción:" />
+                <TextArea fx:id="txtDescripcion" promptText="Detalles de la prenda" prefRowCount="3" />
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Categoría:" />
+                <ComboBox fx:id="cbCategoria" promptText="Seleccione..." prefWidth="270" styleClass="combo-box" />
+            </VBox>
+            <HBox spacing="10">
+                <VBox spacing="5" prefWidth="130">
+                    <Label text="Talla:" />
+                    <ComboBox fx:id="cbTalla" promptText="Talla" prefWidth="130" styleClass="combo-box" />
+                </VBox>
+                <VBox spacing="5" prefWidth="130">
+                    <Label text="Precio (S/):" />
+                    <TextField fx:id="txtPrecio" promptText="0.00" />
+                </VBox>
+            </HBox>
+            <VBox spacing="5">
+                <Label text="Stock Inicial:" />
+                <TextField fx:id="txtStock" promptText="Cantidad en almacén" />
+            </VBox>
+
+            <HBox spacing="10" style="-fx-margin-top: 10;">
+                <Button text="Guardar" id="btnGuardar" onAction="#guardarProducto" prefWidth="90" />
+                <Button text="Limpiar" id="btnLimpiar" onAction="#limpiarCampos" prefWidth="90" />
+                <Button text="Eliminar" styleClass="button-delete" onAction="#eliminarProducto" prefWidth="90" />
+            </HBox>
+        </VBox>
+
+        <!-- Tabla -->
+        <VBox VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+            <TableView fx:id="tblProductos" VBox.vgrow="ALWAYS" styleClass="table-view">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50" />
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="180" />
+                    <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="120" />
+                    <TableColumn fx:id="colTalla" text="Talla" prefWidth="70" />
+                    <TableColumn fx:id="colPrecio" text="Precio (S/)" prefWidth="100" />
+                    <TableColumn fx:id="colStock" text="Stock" prefWidth="80" />
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+
+</VBox>

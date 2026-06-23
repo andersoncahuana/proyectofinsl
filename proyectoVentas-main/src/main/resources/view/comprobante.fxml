@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="rootPane"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pe.edu.upeu.proyectoVentas.controller.ComprobanteController"
+      stylesheets="@../css/styles.css"
+      spacing="0"
+      style="-fx-background-color: #f5f5f5;">
+
+    <!-- BARRA SUPERIOR -->
+    <HBox alignment="CENTER_LEFT" spacing="12"
+          style="-fx-background-color: #2c3e50; -fx-padding: 12 16 12 16;">
+
+        <Label text="Comprobante de Pago"
+               style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Botón Imprimir -->
+        <Button fx:id="btnImprimir"
+                text="  Imprimir"
+                onAction="#imprimir"
+                style="-fx-background-color: #546e7a;
+                       -fx-text-fill: white;
+                       -fx-font-size: 12px;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 4;
+                       -fx-padding: 7 16 7 16;
+                       -fx-cursor: hand;"/>
+
+        <!-- Botón Exportar PDF -->
+        <Button fx:id="btnExportarPdf"
+                text="  Exportar PDF"
+                onAction="#exportarPdf"
+                style="-fx-background-color: #b42323;
+                       -fx-text-fill: white;
+                       -fx-font-size: 12px;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 4;
+                       -fx-padding: 7 16 7 16;
+                       -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- ÁREA DE LA BOLETA (ScrollPane) -->
+    <ScrollPane fx:id="scrollPane"
+                VBox.vgrow="ALWAYS"
+                fitToWidth="true"
+                style="-fx-background: #f0f0f0; -fx-background-color: #f0f0f0; -fx-padding: 20;">
+
+        <VBox fx:id="boletaContainer"
+              spacing="0"
+              maxWidth="760"
+              style="-fx-background-color: white;
+                     -fx-padding: 25;
+                     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 3);">
+        </VBox>
+    </ScrollPane>
+
+    <!-- BARRA INFERIOR -->
+    <HBox alignment="CENTER_RIGHT"
+          style="-fx-background-color: #f5f5f5;
+                 -fx-border-color: #e0e0e0;
+                 -fx-border-width: 1 0 0 0;
+                 -fx-padding: 10 16 10 16;">
+
+        <Button fx:id="btnCerrar"
+                text="Cerrar"
+                onAction="#cerrar"
+                style="-fx-background-color: white;
+                       -fx-text-fill: #333;
+                       -fx-border-color: #aaa;
+                       -fx-border-width: 1;
+                       -fx-border-radius: 3;
+                       -fx-background-radius: 3;
+                       -fx-padding: 6 20 6 20;
+                       -fx-cursor: hand;"/>
+    </HBox>
+
+</VBox>

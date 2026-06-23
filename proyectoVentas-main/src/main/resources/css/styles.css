@@ -1,0 +1,212 @@
+/* Estilo Básico y Sin Colores (Blanco y Negro/Escala de Grises) */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #FFFFFF;
+}
+
+/* --- Login --- */
+.login-root {
+    -fx-background-color: #F0F0F0;
+}
+
+.login-card {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 30;
+    -fx-border-color: #CCCCCC;
+    -fx-border-width: 1;
+}
+
+.login-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #000000;
+}
+
+.text-field-modern {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #999999;
+    -fx-border-width: 1;
+    -fx-padding: 5;
+    -fx-text-fill: #000000;
+}
+.text-field-modern:focused {
+    -fx-border-color: #000000;
+}
+
+.button-login {
+    -fx-background-color: #E0E0E0;
+    -fx-text-fill: #000000;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+    -fx-font-weight: bold;
+    -fx-padding: 8;
+}
+.button-login:hover {
+    -fx-background-color: #CCCCCC;
+}
+
+.button-exit {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #000000;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+    -fx-padding: 8;
+}
+.button-exit:hover {
+    -fx-background-color: #E0E0E0;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    -fx-background-color: #EAEAEA;
+    -fx-border-color: #CCCCCC;
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-profile {
+    -fx-padding: 20;
+    -fx-border-color: #CCCCCC;
+    -fx-border-width: 0 0 1 0;
+}
+
+.sidebar-username {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #000000;
+}
+.sidebar-role {
+    -fx-font-size: 12px;
+    -fx-text-fill: #333333;
+}
+
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #000000;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 20 10 20;
+}
+.sidebar-btn:hover {
+    -fx-background-color: #CCCCCC;
+}
+
+.sidebar-titled-pane > .title {
+    -fx-background-color: transparent;
+}
+.sidebar-titled-pane {
+    -fx-text-fill: #000000;
+}
+
+.sidebar-sub-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #333333;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 20 8 40;
+}
+.sidebar-sub-btn:hover {
+    -fx-background-color: #CCCCCC;
+}
+
+.sidebar-btn-exit {
+    -fx-background-color: #EAEAEA;
+    -fx-text-fill: #000000;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+    -fx-margin: 10;
+}
+.sidebar-btn-exit:hover {
+    -fx-background-color: #CCCCCC;
+}
+
+/* --- Títulos --- */
+.main-title-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #000000;
+}
+
+/* --- Botones Generales --- */
+.button {
+    -fx-background-color: #E0E0E0;
+    -fx-text-fill: #000000;
+    -fx-border-color: #666666;
+    -fx-border-width: 1;
+    -fx-padding: 5 15 5 15;
+}
+.button:hover {
+    -fx-background-color: #CCCCCC;
+}
+.button-delete {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #000000;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+}
+.button-delete:hover {
+    -fx-background-color: #CCCCCC;
+}
+
+/* --- Campos de texto y Combos --- */
+.text-field, .text-area, .combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #999999;
+    -fx-border-width: 1;
+}
+.text-field:focused, .text-area:focused, .combo-box:focused {
+    -fx-border-color: #000000;
+}
+
+/* --- Tablas --- */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CCCCCC;
+    -fx-border-width: 1;
+}
+.table-view .column-header-background {
+    -fx-background-color: #EAEAEA;
+    -fx-border-color: #CCCCCC;
+    -fx-border-width: 0 0 1 0;
+}
+.table-view .column-header {
+    -fx-background-color: transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+}
+.table-view .table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 0 0 1 0;
+}
+.table-view .table-row-cell:odd {
+    -fx-background-color: #F9F9F9;
+}
+.table-view .table-row-cell:selected {
+    -fx-background-color: #CCCCCC;
+    -fx-text-fill: #000000;
+}
+
+/* --- Tarjetas Dashboard --- */
+.card-stat {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 15;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+}
+.card-stat-title {
+    -fx-font-size: 12px;
+    -fx-text-fill: #000000;
+    -fx-font-weight: bold;
+}
+.card-stat-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #000000;
+}
+
+/* Label genérico negro */
+.label {
+    -fx-text-fill: #000000;
+}

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15" style="-fx-padding: 20;" stylesheets="@../css/styles.css"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pe.edu.upeu.proyectoVentas.controller.HistorialVentaController">
+
+    <!-- Encabezado -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="Historial de Ventas" styleClass="main-title-label"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnVerBoleta"
+                text="📄  Ver Boleta"
+                onAction="#verBoleta"
+                disable="true"
+                style="-fx-background-color: #b42323;
+                       -fx-text-fill: white;
+                       -fx-font-size: 12px;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 5;
+                       -fx-padding: 8 18 8 18;
+                       -fx-cursor: hand;"/>
+    </HBox>
+
+    <Label text="Seleccione una venta y haga clic en 'Ver Boleta' o doble-clic en la fila"
+           style="-fx-text-fill: #888; -fx-font-size: 11px;"/>
+
+    <TableView fx:id="tblVentas" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colComprobante" text="Comprobante"  prefWidth="200"/>
+            <TableColumn fx:id="colFecha"       text="Fecha y Hora" prefWidth="200"/>
+            <TableColumn fx:id="colTotal"       text="Total (S/)"   prefWidth="150"/>
+        </columns>
+    </TableView>
+
+</VBox>

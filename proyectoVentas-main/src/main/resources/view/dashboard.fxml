@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20" style="-fx-padding: 20;" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.proyectoVentas.controller.DashboardController">
+
+    <Label text="Resumen General" styleClass="main-title-label" />
+
+    <HBox spacing="20">
+        <VBox styleClass="card-stat" prefWidth="250">
+            <Label text="VENTAS TOTALES" styleClass="card-stat-title"/>
+            <Label fx:id="lblTotalVentas" text="S/ 0.00" styleClass="card-stat-value" />
+        </VBox>
+        <VBox styleClass="card-stat" prefWidth="250">
+            <Label text="CLIENTES REGISTRADOS" styleClass="card-stat-title"/>
+            <Label fx:id="lblTotalClientes" text="0" styleClass="card-stat-value" />
+        </VBox>
+        <VBox styleClass="card-stat" prefWidth="250">
+            <Label text="ALERTAS STOCK BAJO" styleClass="card-stat-title"/>
+            <Label fx:id="lblAlertasStock" text="0" styleClass="card-stat-value" />
+        </VBox>
+    </HBox>
+
+    <Label text="Prendas con Stock Bajo (< 10 uds.)" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-margin-top: 20px;"/>
+    
+    <TableView fx:id="tblStockBajo" VBox.vgrow="ALWAYS" prefHeight="300" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colNombre" text="Prenda" prefWidth="300" />
+            <TableColumn fx:id="colTalla" text="Talla" prefWidth="100" />
+            <TableColumn fx:id="colStock" text="Stock Actual" prefWidth="150" />
+        </columns>
+    </TableView>
+
+</VBox>
