@@ -39,6 +39,6 @@ public class Comprobante {
     private String qrBase64;         // imagen QR en base64 para incrustar en HTML
 
 
-
-
+    public void setQrTexto(String textoQr) {
+    }
 }

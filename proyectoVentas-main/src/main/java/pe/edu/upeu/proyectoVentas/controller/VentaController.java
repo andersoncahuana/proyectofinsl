@@ -1,5 +1,6 @@
 package pe.edu.upeu.proyectoVentas.controller;
 
+import javafx.application.Platform;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -29,6 +30,7 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class VentaController {
 
@@ -48,6 +50,10 @@ public class VentaController {
     @FXML private TableColumn<DetalleVenta, Double> colSubtotal;
 
     private ObservableList<DetalleVenta> carritoList = FXCollections.observableArrayList();
+    private List<Cliente> todosLosClientes = new ArrayList<>();
+
+    // Bandera para evitar bucles infinitos de eventos al seleccionar un cliente
+    private boolean modificandoTextoInternamente = false;
 
     public VentaController(IVentaService ventaService, IClienteService clienteService, IProductoService productoService) {
         this.ventaService = ventaService;
@@ -59,6 +65,7 @@ public class VentaController {
     public void initialize() {
         cargarClientes();
         cargarProductos();
+        configurarBuscadorClientes();
 
         colPrenda.setCellValueFactory(cellData -> {
             Producto p = productoService.buscarPorId(cellData.getValue().getProductoId()).orElse(null);
@@ -72,8 +79,8 @@ public class VentaController {
     }
 
     private void cargarClientes() {
-        ObservableList<Cliente> clientes = FXCollections.observableArrayList(clienteService.listarTodos());
-        cbCliente.setItems(clientes);
+        todosLosClientes = clienteService.listarTodos();
+        cbCliente.setItems(FXCollections.observableArrayList(todosLosClientes));
         cbCliente.setConverter(new StringConverter<Cliente>() {
             @Override
             public String toString(Cliente c) {
@@ -85,6 +92,122 @@ public class VentaController {
                 return null;
             }
         });
+    }
+
+    /**
+     * Gestiona el buscador predictivo, las restricciones de dígitos de DNI
+     * y la correcta SELECCIÓN de un cliente para la transacción de venta.
+     */
+    private void configurarBuscadorClientes() {
+        cbCliente.setEditable(true);
+
+        // 1. ESCUCHADOR DE ESCRITURA: Filtra la lista en tiempo real y limita el DNI a 8 dígitos
+        cbCliente.getEditor().textProperty().addListener((observable, oldValue, newValue) -> {
+            if (modificandoTextoInternamente) return;
+
+            if (newValue == null || newValue.isEmpty()) {
+                Platform.runLater(() -> cbCliente.setItems(FXCollections.observableArrayList(todosLosClientes)));
+                return;
+            }
+
+            // Restricción: No permitir escribir más de 8 dígitos numéricos sueltos (DNI)
+            if (newValue.matches("\\d+") && newValue.length() > 8) {
+                cbCliente.getEditor().setText(oldValue);
+                return;
+            }
+
+            String busqueda = newValue.toLowerCase().trim();
+            List<Cliente> filtrados = todosLosClientes.stream()
+                    .filter(c -> c.getNombre().toLowerCase().contains(busqueda) || c.getDni().contains(busqueda))
+                    .collect(Collectors.toList());
+
+            Platform.runLater(() -> {
+                cbCliente.setItems(FXCollections.observableArrayList(filtrados));
+                if (!filtrados.isEmpty() && cbCliente.getEditor().isFocused()) {
+                    cbCliente.show();
+                }
+            });
+        });
+
+        // 2. ESCUCHADOR DE SELECCIÓN: Captura la opción que el usuario elige con el ratón o flechas del teclado
+        cbCliente.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+            if (newSelection != null) {
+                modificandoTextoInternamente = true;
+                // Setea el texto exacto en la caja de edición para evitar que salten alertas falsas de error
+                cbCliente.getEditor().setText(newSelection.getDni() + " - " + newSelection.getNombre());
+                modificandoTextoInternamente = false;
+            }
+        });
+
+        // Eventos de confirmación (Enter o perder foco de la caja de texto)
+        cbCliente.getEditor().setOnAction(event -> verificarClienteExistente());
+        cbCliente.focusedProperty().addListener((obs, oldVal, newVal) -> {
+            if (!newVal) {
+                verificarClienteExistente();
+            }
+        });
+    }
+
+    /**
+     * Valida la existencia del cliente introducido y confirma su asignación final para la venta.
+     */
+    private void verificarClienteExistente() {
+        String textoIngresado = cbCliente.getEditor().getText().trim();
+
+        // Si el campo quedó vacío, se deselecciona cualquier cliente anterior
+        if (textoIngresado.isEmpty()) {
+            cbCliente.setValue(null);
+            return;
+        }
+
+        // Si ya hay un objeto Cliente seleccionado de la lista y coincide con el formato, la selección es correcta
+        if (cbCliente.getValue() != null) {
+            Cliente sel = cbCliente.getValue();
+            String formatoEsperado = sel.getDni() + " - " + sel.getNombre();
+            if (textoIngresado.equalsIgnoreCase(formatoEsperado) || textoIngresado.equals(sel.getDni())) {
+                return;
+            }
+        }
+
+        // CONTROL DE DNI: Si se escribieron solo números pero no se completaron los 8 dígitos indispensables
+        if (textoIngresado.matches("\\d+") && textoIngresado.length() != 8) {
+            mostrarAlerta("DNI Incompleto", "Un DNI debe contener exactamente 8 dígitos numéricos.");
+            limpiarBuscador();
+            return;
+        }
+
+        // Buscar coincidencia en la base de datos interna por Nombre, DNI o Formato combinado
+        Cliente encontrado = todosLosClientes.stream()
+                .filter(c -> textoIngresado.equalsIgnoreCase(c.getNombre())
+                        || textoIngresado.equals(c.getDni())
+                        || (c.getDni() + " - " + c.getNombre()).equalsIgnoreCase(textoIngresado))
+                .findFirst()
+                .orElse(null);
+
+        if (encontrado != null) {
+            cbCliente.setValue(encontrado);
+        } else {
+            mostrarAlerta("Cliente No Encontrado", "El cliente '" + textoIngresado + "' no se encuentra registrado en el sistema.");
+            limpiarBuscador();
+        }
+    }
+
+    private void limpiarBuscador() {
+        Platform.runLater(() -> {
+            modificandoTextoInternamente = true;
+            cbCliente.setValue(null);
+            cbCliente.getEditor().clear();
+            cbCliente.setItems(FXCollections.observableArrayList(todosLosClientes));
+            modificandoTextoInternamente = false;
+        });
+    }
+
+    private void mostrarAlerta(String titulo, String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(titulo);
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
     }
 
     private void cargarProductos() {
@@ -158,7 +281,11 @@ public class VentaController {
     public void procesarVenta(ActionEvent event) {
         Cliente cli = cbCliente.getValue();
         if (cli == null) {
-            Toast.showToast(null, "Debe seleccionar un cliente", 2000, 500, 500);
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error de Validación");
+            alert.setHeaderText(null);
+            alert.setContentText("Debe seleccionar un cliente registrado para procesar la venta.");
+            alert.showAndWait();
             return;
         }
         if (carritoList.isEmpty()) {
@@ -178,21 +305,17 @@ public class VentaController {
                     .build();
 
             List<DetalleVenta> detalles = new ArrayList<>(carritoList);
-            // realizarVenta devuelve la venta ya guardada con su ID generado
             Venta ventaGuardada = ventaService.realizarVenta(venta, detalles);
 
-            // Guardar referencias antes de limpiar el carrito
             final Cliente clienteFinal  = cli;
             final List<DetalleVenta> detallesFinal = new ArrayList<>(detalles);
 
-            // Limpiar formulario
             carritoList.clear();
-            cbCliente.setValue(null);
+            limpiarBuscador();
             cbProducto.setValue(null);
             calcularTotal();
-            cargarProductos(); // Actualizar el stock visual
+            cargarProductos();
 
-            // Abrir automáticamente la boleta de la venta recién registrada
             abrirBoleta(ventaGuardada, clienteFinal, detallesFinal);
 
         } catch (Exception e) {
@@ -200,7 +323,6 @@ public class VentaController {
         }
     }
 
-    /** Abre el diálogo de comprobante con los datos de la venta recién procesada */
     private void abrirBoleta(Venta venta, Cliente cliente, List<DetalleVenta> detalles) {
         try {
             AppContext ctx = AppContext.getInstance();
@@ -222,15 +344,11 @@ public class VentaController {
 
             dialogStage.setScene(scene);
             dialogStage.centerOnScreen();
-            dialogStage.show(); // show() en lugar de showAndWait() para no bloquear
+            dialogStage.show();
 
         } catch (IOException e) {
             e.printStackTrace();
             Toast.showToast(null, "Venta registrada pero no se pudo mostrar la boleta", 3000, 500, 500);
         }
-    }
-
-    private void Ventacontroller(Venta venta, Cliente cliente, List<DetalleVenta> detalles) {
-
     }
 }

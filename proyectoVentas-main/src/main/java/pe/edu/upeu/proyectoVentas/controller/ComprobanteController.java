@@ -68,10 +68,10 @@ public class ComprobanteController {
 
             Comprobante c = new Comprobante();
             c.setRucEmisor("10436319172");
-            c.setRazonSocial("SysCenterLife S.A.C.");
+            c.setRazonSocial("NOVA S.A.C.");
             c.setDireccion("Av. La Torre - Juliaca, Puno, Juliaca, Cercado");
             c.setUbigeo("Puno - Juliaca");
-            c.setTelefono("951782520");
+            c.setTelefono("928581934");
 
             c.setTipoDocumento("BOLETA DE VENTA");
             String comp = venta.getComprobante();
@@ -107,9 +107,31 @@ public class ComprobanteController {
 
             double baseImponible = venta.getTotal() / 1.18;
             double igvVal = venta.getTotal() - baseImponible;
-            c.setOpGravadas(BigDecimal.valueOf(baseImponible).setScale(2, RoundingMode.HALF_UP));
-            c.setIgv(BigDecimal.valueOf(igvVal).setScale(2, RoundingMode.HALF_UP));
-            c.setTotal(BigDecimal.valueOf(venta.getTotal()).setScale(2, RoundingMode.HALF_UP));
+
+            BigDecimal opGravadas = BigDecimal.valueOf(baseImponible).setScale(2, RoundingMode.HALF_UP);
+            BigDecimal igv = BigDecimal.valueOf(igvVal).setScale(2, RoundingMode.HALF_UP);
+            BigDecimal total = BigDecimal.valueOf(venta.getTotal()).setScale(2, RoundingMode.HALF_UP);
+
+            c.setOpGravadas(opGravadas);
+            c.setIgv(igv);
+            c.setTotal(total);
+
+            // =========================================================================
+            // GENERACIÓN DE CADENA PARA EL CÓDIGO QR (Estructura oficial SUNAT)
+            // =========================================================================
+            String textoQr = String.format("%s|%s|%s|%s|%s|%s|%s|%s|%s|",
+                    c.getRucEmisor(),
+                    "03", // Código 03 de SUNAT para Boletas de Venta
+                    c.getSerie(),
+                    c.getNumero(),
+                    igv.toString(),
+                    total.toString(),
+                    c.getFechaEmision(),
+                    "1",  // Código 1 de SUNAT para DNI
+                    c.getNroDocCliente()
+            );
+            c.setQrTexto(textoQr);
+            // =========================================================================
 
             pasarDatos(c);
             mostrarBoleta();
